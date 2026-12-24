@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Quản trị trang ôn tập trắc nghiệm - KiotViet L&amp;D</title>
+<link rel="icon" type="image/png" href="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2023/10/31095822/64x64.png" sizes="64x64">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--blue:#166def;--navy:#002957;--line:#e2e8f0;--sub:#526077;--ok:#047a2e;--warn:#b45309;--err:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,'Segoe UI',Arial,sans-serif;background:#f8fafc;color:#0f172a;font-size:15px;line-height:1.5}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}
+header{background:#0070f4;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 24px}
+.logo{background:#fff;border-radius:9px;padding:6px 11px;display:inline-flex}.logo img{height:20px;display:block}
+header span{color:#fff;font-weight:600;text-align:right;text-wrap:balance}
+main{max-width:1160px;margin:0 auto;padding:28px 24px 64px}
+h1{margin:0;font-size:26px;line-height:1.25;color:var(--navy);font-weight:800;text-wrap:balance}
+.meta{margin:6px 0 0;color:var(--sub)}
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-start;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 13px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font-weight:600;font-size:14px;white-space:nowrap;cursor:pointer}
+.btn:hover{background:#eef4ff;border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.pri:hover{background:#1258c2}
+.btn[disabled]{opacity:.7;cursor:progress}
+.btn.ic{width:36px;padding:0}
+.bar{position:sticky;top:0;z-index:5;background:#f8fafc;padding:18px 0 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{position:relative;flex:1 1 260px;max-width:360px}
+.search i{position:absolute;left:13px;top:14px;color:#64748b;font-size:14px}
+.search input{width:100%;height:42px;padding:0 10px 0 36px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:36px;padding:0 13px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.chips button:hover{border-color:var(--blue)}
+.chips [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+section{margin-top:20px}
+h2{margin:0;font-size:18px;color:var(--navy);font-weight:700}
+.sm{margin:2px 0 8px;color:var(--sub);font-size:14px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;table-layout:fixed}
+th{font-size:13px;font-weight:600;color:var(--sub);text-align:left;padding:9px 16px;background:#f1f5f9}
+td{padding:9px 16px;border-top:1px solid var(--line);vertical-align:middle}
+th:nth-child(2){width:130px}th:nth-child(3){width:250px}th:nth-child(4){width:310px}
+td b{font-weight:600}td small{display:block;color:var(--sub);font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+.st{font-weight:600;font-size:14px}.st i{width:18px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.err{color:var(--err)}.wait{color:var(--sub)}
+.act{display:flex;gap:6px;justify-content:flex-end}
+.sheets td:first-child{width:auto}.sheets th:nth-child(2){width:auto}.sheets th:nth-child(3){width:160px}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}.links a{color:#1258c2;font-weight:600;font-size:14px}.links a:hover{text-decoration:underline}
+details{margin-top:28px}summary{cursor:pointer;font-size:18px;font-weight:700;color:var(--navy)}
+.empty{padding:36px;text-align:center;color:var(--sub);background:#fff;border:1px dashed #cbd5e1;border-radius:12px;margin-top:20px}
+[hidden]{display:none!important}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+#kho{position:absolute;left:-9999px;top:0;width:1200px;height:800px;overflow:hidden;visibility:hidden}
+#kho iframe{width:1200px;height:800px;border:0}
+@media(max-width:900px){
+ main{padding:20px 16px 48px}h1{font-size:22px}header{padding:8px 16px}.bar{position:static}.search{max-width:none}
+ table,tbody,tr,td{display:block;width:100%}thead{display:none}
+ tr{padding:12px 14px;border-top:1px solid var(--line)}tr:first-child{border-top:0}td{padding:2px 0;border:0}
+ .act{justify-content:flex-start;flex-wrap:wrap;margin-top:8px}.btn{min-height:40px}.btn.ic{width:40px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="https://kiotvietlnd.github.io/elearning/chuyen-de/" target="_blank" rel="noopener" title="Mở trang theo dõi khóa học"><img src="https://logo.kiotviet.vn/KiotViet-Logo-Horizontal.svg" alt="KiotViet"></a>
+  <span>Quản trị trang ôn tập trắc nghiệm</span>
+</header>
+<main>
+  <div class="top">
+    <div>
+      <h1>Hệ thống trang ôn tập và Sheet câu hỏi</h1>
+      <p class="meta" id="tong" aria-live="polite"></p>
+    </div>
+    <button class="btn pri" id="kiem" type="button"><i class="fa-solid fa-rotate"></i> <span>Kiểm tra lại tất cả</span></button>
+  </div>
+  <div class="bar">
+    <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="tim" type="search" placeholder="Tìm trang hoặc tab Sheet" aria-label="Tìm trang hoặc tab Sheet"></label>
+    <div class="chips" id="loc"></div>
+  </div>
+  <div id="ds"></div>
+  <p class="empty" id="trong" hidden>Không tìm thấy trang nào. Hãy thử từ khóa khác.</p>
+  <section id="sheet"></section>
+  <details id="cu"><summary>Trang cũ, không còn trong danh sách sử dụng</summary><div id="ds-cu"></div></details>
+</main>
+<div id="kho" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+
+<script>
+// ===== DỮ LIỆU: thêm, bớt trang quiz ở đây =====
+// Mỗi trang: [tên, tệp trong khoa-hoc/, sheet, tên tab, gid của tab, số bài, số câu, ghi chú, trạng thái: ok | warn | err]
+// Số bài, số câu là kết quả lần kiểm tra ghi ở NGAY; nút "Kiểm tra lại tất cả" lấy số mới nhất.
+const NGAY = '24/12/2026';
+const QUIZ = 'https://kiotvietlnd.github.io/quiz/';
+const SHEET = {
+  moi: '1F8D254649P2sVZCG_HQ7_Zh15jT6TOCFCfySNgHS6M8',
+  cu: '1AW-Gxzp_z2-_9nEEfpqy-4T9SHFxFThI3oaIVe7-ARM',
+  thu: '1MRpBSlQV4_57H50QTWei2QAA4eu7RPNHSIKZhkS6ZhI',
+  hdsd: '1ngwn5--azBLTz8Io1cqxyBRCkykr6qfqjSw36Il3D70',
+  elearning: '1qofU1zM9WJ9fDrxxrmziBUHiMQ0K9BQxh5fKthGrKYI'
+};
+const TEN = { moi: 'Sheet MCQ chính', cu: 'Sheet MCQ cũ', thu: 'Sheet đề thử nghiệm' };
+const NHOM = [
+  { id: 'cn', ten: 'Chuyên ngành 01–02', mo: 'Theo danh sách bài chia lại tháng 12/2026.', ds: [
+    ['Retail 01', 'retail-01', 'moi', 'Retail 01', 1156136300, 34, 102],
+    ['Retail 02', 'retail-02', 'moi', 'Retail 02', 541867258, 38, 114],
+    ['FNB 01', 'fnb-01', 'moi', 'FNB 01', 1573825841, 39, 117],
+    ['FNB 02', 'fnb-02', 'moi', 'FNB 02', 2144432626, 25, 75],
+    ['Salon 01', 'salon-01', 'moi', 'Salon 01', 1400791426, 34, 102],
+    ['Salon 02', 'salon-02', 'moi', 'Salon 02', 805865232, 18, 54],
+    ['Hotel 01', 'hotel-01', 'moi', 'Hotel 01', 420667839, 29, 87],
+    ['Hotel 02', 'hotel-02', 'moi', 'Hotel 02', 144464874, 24, 72]
+  ]},
+  { id: 'kt', ten: 'Kế toán và chuyên đề', ds: [
+    ['Kế toán 01', 'ke-toan-01', 'moi', 'Kế Toán 01', 1807272275, 17, 51],
+    ['Kế toán 02', 'ke-toan-02', 'moi', 'Kế Toán 02', 1110537684, 37, 111],
+    ['Kế toán 01 (Thuế HKD & HĐĐT)', 'ke-toan-01-hkd', 'moi', 'KT01', 840879870, 5, 15],
+    ['Kế toán Kivia', 'kivia', 'moi', 'Kivia', 2049951047, 9, 27],
+    ['Hotel Channel Manager', 'channel-manager', 'moi', 'KVCM', 303012351, 18, 54]
+  ]},
+  { id: 'cb', ten: 'Cơ bản (Sales)', mo: 'Các trang đang dùng vẫn đọc Sheet MCQ cũ; đề mới Retail đọc Sheet riêng.', ds: [
+    ['Buổi 1 - Retail', 'cb1-retail', 'cu', 'CB1 Retail', 1792120252, 10, 30],
+    ['Buổi 2 - Retail', 'cb2-retail', 'cu', 'CB2 Retail', 1399262735, 11, 33],
+    ['Buổi 3 - Retail', 'cb3-retail', 'cu', 'CB3 Retail', 1383234447, 7, 21],
+    ['Buổi 2 - FNB', 'cb2-fnb', 'cu', 'CB2 FNB', 1989272290, 12, 36],
+    ['Buổi 3 - FNB', 'cb3-fnb', 'cu', 'CB3 FNB', 226966492, 10, 33],
+    ['Buổi 2 - Salon', 'cb2-salon', 'cu', 'CB2 Salon', 1811227916, 0, 0, '', 'err'],
+    ['Buổi 3 - Hotel', 'cb3-hotel', 'cu', 'CB3 Hotel', 1721960614, 0, 0, '', 'err'],
+    ['Buổi 1 - Retail, đề mới', 'cb1-retail-moi', 'thu', 'CB1 Retail', 0, 10, 30, 'Thử nghiệm'],
+    ['Buổi 2 - Retail, đề mới', 'cb2-retail-moi', 'thu', 'CB2 Retail', 1919812844, 10, 30, 'Thử nghiệm'],
+    ['Buổi 3 - Retail, đề mới', 'cb3-retail-moi', 'thu', 'CB3 Retail', 92511295, 8, 24, 'Thử nghiệm']
+  ]},
+  { id: 'tk', ten: 'Cơ bản (Tái ký)', mo: 'Các trang này vẫn đọc Sheet MCQ cũ.', ds: [
+    ['Retail 1A', 'retail-tk1a', 'cu', 'Retail TK1A', 803741974, 8, 24],
+    ['Retail 1B', 'retail-tk1b', 'cu', 'Retail TK1B', 225964863, 4, 12],
+    ['Retail 2A', 'retail-tk2a', 'cu', 'Retail TK2A', 1779156138, 5, 15],
+    ['Retail 2B', 'retail-tk2b', 'cu', 'Retail TK2B', 834222144, 6, 18],
+    ['FNB 1A', 'fnb-tk1a', 'cu', 'FNB TK1A', 2067510308, 6, 18],
+    ['FNB 1B', 'fnb-tk1b', 'cu', 'FNB TK1B', 731853305, 4, 12],
+    ['FNB 2A', 'fnb-tk2a', 'cu', 'FNB TK2A', 1033649056, 7, 21],
+    ['FNB 2B', 'fnb-tk2b', 'cu', 'FNB TK2B', 265098633, 6, 18]
+  ]}
+];
+const DS_SHEET = [
+  ['moi', 'Noova LMS MCQ Master KiotViet', 'Sheet MCQ chính. Sửa câu hỏi khóa 01–02, Kế toán, Kivia và Channel Manager tại đây; trang ôn tập tự cập nhật.',
+    [['Retail Extra', 880200], ['FNB Extra', 880201], ['Salon Extra', 880202], ['Hotel Extra', 880203]]],
+  ['cu', 'MCQ-Master-KiotViet', 'Sheet MCQ cũ. Hiện chỉ còn các trang Cơ bản (Sales) và Cơ bản (Tái ký) đọc Sheet này.', []],
+  ['thu', 'Đề thử nghiệm SPCB Retail mới', 'Câu hỏi của 3 trang đề mới Cơ bản Retail.', []],
+  ['hdsd', 'Tổng hợp Wordpress HDSD', 'Danh sách bài của từng khóa, link HDSD, video và cột theo dõi MCQ.',
+    [['Retail 01 - 02', 827182840], ['FNB 01 - 02', 51353809], ['Salon 01 - 02', 1669432691], ['Hotel 01 - 02', 1042543913], ['Kế toán 01 - 02', 2124995769], ['Danh sách link quiz', 664430567]]],
+  ['elearning', 'Tổng hợp E-Learning', 'Chỉ để xem. Dữ liệu lấy từ Sheet Tổng hợp Wordpress HDSD, không điền tay.', []]
+];
+const DS_CU = [
+  ['Quiz SPCB bản đầu', 'Không tải được câu hỏi vì tab Sheet không còn.', [
+    ['Buổi 1 Retail', 'khoa-hoc/spcb-01-retail'], ['Buổi 2 Retail', 'khoa-hoc/spcb-02-retail'], ['Buổi 3 Retail', 'khoa-hoc/spcb-03-retail'],
+    ['Buổi 2 FNB', 'khoa-hoc/spcb-02-fnb'], ['Buổi 3 FNB', 'khoa-hoc/spcb-03-fnb'], ['Buổi 2 Salon', 'khoa-hoc/spcb-02-salon'], ['Buổi 3 Hotel', 'khoa-hoc/spcb-03-hotel']]],
+  ['Quiz Game', 'Câu hỏi nằm sẵn trong trang, không đọc từ Sheet.', [
+    ['Retail', 'kiotviet-retail'], ['FNB', 'kiotviet-fnb'], ['Salon', 'kiotviet-salon'], ['Hotel', 'kiotviet-hotel'],
+    ['Bán Online và HĐĐT', 'retail-ban-online-hddt'], ['Hóa đơn điện tử', 'hoa-don-dien-tu'], ['Sản phẩm cơ bản', 'san-pham-co-ban'],
+    ['Đấu trường Salon', 'quiz-salon'], ['Đấu trường Hotel', 'quiz-hotel'], ['Kết quả Đấu trường Hotel', 'quiz-hotel-admin']]],
+  ['Channel Manager, đường dẫn cũ', 'Bản hiện hành nằm ở nhóm Kế toán và chuyên đề.', [['Mở trang', 'channel-manager']]]
+];
+
+// ===== HIỂN THỊ =====
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const linkSheet = (k, gid) => `https://docs.google.com/spreadsheets/d/${SHEET[k]}/edit` + (gid === undefined ? '' : `?gid=${gid}#gid=${gid}`);
+const ngoai = 'target="_blank" rel="noopener noreferrer"';
+const TRANG = NHOM.flatMap(n => n.ds.map(d => ({ nhom: n.id, ten: d[0], tep: d[1], sheet: d[2], tab: d[3], gid: d[4], bai: d[5], cau: d[6], chu: d[7] || '', tt: d[8] || 'ok' })));
+let lucKiem = NGAY, loc = 'all';
+
+function trangThai(t) {
+  if (t.tt === 'wait') return '<span class="st wait"><i class="fa-solid fa-circle-notch fa-spin"></i>Đang kiểm tra</span>';
+  if (t.tt === 'err') return '<span class="st err"><i class="fa-solid fa-circle-exclamation"></i>Không hiện câu hỏi</span>';
+  if (t.tt === 'warn') return '<span class="st warn"><i class="fa-solid fa-triangle-exclamation"></i>Chưa kiểm tra được</span>';
+  return '<span class="st ok"><i class="fa-solid fa-circle-check"></i>Hoạt động</span>';
+}
+const soCau = t => t.cau ? `<b>${t.bai}</b> bài<small>${t.cau} câu</small>` : '<span class="wait">Chưa có</span>';
+
+$('#loc').innerHTML = [['all', 'Tất cả'], ...NHOM.map(n => [n.id, n.ten]), ['loi', 'Cần xử lý']].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === 'all'}">${t}</button>`).join('');
+$('#ds').innerHTML = NHOM.map(n => `<section data-n="${n.id}"><h2>${n.ten}</h2><p class="sm">${n.mo || ''}</p>
+  <table><thead><tr><th>Trang ôn tập</th><th>Số lượng</th><th>Tình trạng</th><th><span hidden>Thao tác</span></th></tr></thead><tbody>${TRANG.filter(t => t.nhom === n.id).map(t => `
+  <tr data-t="${t.tep}"><td><b>${esc(t.ten)}</b>${t.chu ? ` <span class="warn">(${t.chu})</span>` : ''}<small>${TEN[t.sheet]}, tab ${esc(t.tab)}</small></td>
+  <td class="num" data-so></td><td data-tt></td>
+  <td><div class="act"><a class="btn" href="${QUIZ}khoa-hoc/${t.tep}" ${ngoai}><i class="fa-solid fa-play"></i>Mở quiz</a>
+  <a class="btn" href="${linkSheet(t.sheet, t.gid)}" ${ngoai}><i class="fa-solid fa-table"></i>Mở Sheet</a>
+  <button class="btn ic" type="button" data-chep="${QUIZ}khoa-hoc/${t.tep}" title="Sao chép link quiz" aria-label="Sao chép link quiz ${esc(t.ten)}"><i class="fa-regular fa-copy"></i></button></div></td></tr>`).join('')}</tbody></table></section>`).join('');
+$('#sheet').innerHTML = `<h2>Sheet liên quan</h2><p class="sm">Quyền xem và sửa do từng Sheet trên Google Drive quy định.</p>
+  <table class="sheets"><thead><tr><th>Sheet</th><th>Dùng để làm gì</th><th><span hidden>Thao tác</span></th></tr></thead><tbody>${DS_SHEET.map(([k, ten, mo, tabs]) => `
+  <tr><td><b>${ten}</b></td><td>${mo}${tabs.length ? `<div class="links">${tabs.map(([t, g]) => `<a href="${linkSheet(k, g)}" ${ngoai}>${t}</a>`).join('')}</div>` : ''}</td>
+  <td><div class="act"><a class="btn" href="${linkSheet(k)}" ${ngoai}><i class="fa-solid fa-table"></i>Mở Sheet</a></div></td></tr>`).join('')}</tbody></table>`;
+$('#ds-cu').innerHTML = DS_CU.map(([t, m, l]) => `<section><h2>${t}</h2><p class="sm">${m}</p><div class="links">${l.map(([a, b]) => `<a href="${QUIZ}${b}" ${ngoai}>${a}</a>`).join('')}</div></section>`).join('');
+
+function ve() {
+  TRANG.forEach(t => {
+    const r = document.querySelector(`tr[data-t="${t.tep}"]`);
+    r.querySelector('[data-so]').innerHTML = soCau(t);
+    r.querySelector('[data-tt]').innerHTML = trangThai(t);
+  });
+  const loi = TRANG.filter(t => t.tt === 'err').length;
+  $('#tong').innerHTML = `${TRANG.length} trang, ${loi ? `<span class="err"><b>${loi} trang cần xử lý</b></span>` : 'tất cả hoạt động'}. Kiểm tra lần cuối: ${lucKiem}.`;
+  locTrang();
+}
+const bo = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+function locTrang() {
+  const q = bo($('#tim').value.trim()); let thay = 0;
+  document.querySelectorAll('#ds section').forEach(s => {
+    let n = 0;
+    s.querySelectorAll('tbody tr').forEach(r => {
+      const t = TRANG.find(x => x.tep === r.dataset.t);
+      const hop = (loc === 'all' || loc === t.nhom || (loc === 'loi' && t.tt === 'err')) && bo([t.ten, t.tep, t.tab, s.querySelector('h2').textContent].join(' ')).includes(q);
+      r.hidden = !hop; n += hop;
+    });
+    s.hidden = !n; thay += n;
+  });
+  $('#trong').hidden = thay > 0;
+  $('#trong').textContent = loc === 'loi' && !q ? 'Không có trang nào cần xử lý.' : 'Không tìm thấy trang nào. Hãy thử từ khóa khác.';
+}
+
+// ===== KIỂM TRA: mở từng trang trong khung ẩn và đếm câu hỏi thực sự hiện cho học viên =====
+function kiemMot(t) {
+  return new Promise(xong => {
+    const f = document.createElement('iframe'), bd = Date.now();
+    f.src = '../khoa-hoc/' + t.tep + '.html'; $('#kho').appendChild(f);
+    const h = setInterval(() => {
+      let kq = null;
+      try {
+        kq = f.contentWindow.eval("typeof allQuestions==='undefined'?null:{b:categoriesGlobal.length,c:allQuestions.length,l:!document.getElementById('error-screen').classList.contains('hidden')}");
+      } catch (e) { /* trang chưa tải xong */ }
+      const het = Date.now() - bd > 25000;
+      if ((kq && (kq.c || kq.l)) || het) {
+        clearInterval(h); f.remove();
+        if (kq && kq.c) Object.assign(t, { bai: kq.b, cau: kq.c, tt: 'ok' });
+        else if (kq && kq.l) Object.assign(t, { bai: 0, cau: 0, tt: 'err' });
+        else t.tt = 'warn';
+        ve(); xong();
+      }
+    }, 300);
+  });
+}
+$('#kiem').onclick = async () => {
+  const b = $('#kiem'), chu = b.querySelector('span'), hang = [...TRANG]; let dem = 0;
+  b.disabled = true; TRANG.forEach(t => t.tt = 'wait'); ve();
+  chu.textContent = `Đang kiểm tra 0/${TRANG.length}`;
+  await Promise.all([1, 2, 3, 4].map(async () => { while (hang.length) { await kiemMot(hang.shift()); chu.textContent = `Đang kiểm tra ${++dem}/${TRANG.length}`; } }));
+  lucKiem = new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
+  b.disabled = false; chu.textContent = 'Kiểm tra lại tất cả'; ve();
+};
+$('#tim').oninput = locTrang;
+$('#loc').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; loc = b.dataset.k;
+  document.querySelectorAll('#loc button').forEach(x => x.setAttribute('aria-pressed', x === b)); locTrang();
+};
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-chep]'); if (!b) return;
+  let ok = true; try { await navigator.clipboard.writeText(b.dataset.chep); } catch (x) { ok = false; }
+  const t = $('#toast'); t.textContent = ok ? 'Đã sao chép link' : 'Chưa sao chép được, hãy mở quiz rồi chép từ thanh địa chỉ';
+  t.classList.add('on'); clearTimeout(t.h); t.h = setTimeout(() => t.classList.remove('on'), 1800);
+});
+ve();
+</script>
+</body>
+</html>
