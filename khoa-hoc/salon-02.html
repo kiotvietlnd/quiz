@@ -332,6 +332,7 @@
     </div>
 
     <!-- LOGIC VẬN HÀNH TRẮC NGHIỆM -->
+    <script src="tien-do-01-02.js"></script>
     <script>
         // CẬP NHẬT GOOGLE SHEET ID MỚI VÀ SHEET SALON 02
         const spreadsheetId = '1F8D254649P2sVZCG_HQ7_Zh15jT6TOCFCfySNgHS6M8';
@@ -446,7 +447,7 @@
                 const col4Val = row[4] ? row[4].toString().trim().toLowerCase() : '';
 
                 // Bỏ qua dòng tiêu đề
-                if (col0Val.includes('loại câu hỏi') || col4Val.includes('câu hỏi')) continue;
+                if (col0Val.includes('loại câu hỏi') || col4Val === 'câu hỏi') continue;
 
                 const category = row[1] ? row[1].toString().trim() : 'Chủ đề khác';
                 const questionText = row[4] ? row[4].toString().trim() : '';
@@ -508,7 +509,7 @@
         function buildCategorySidebar(categories, counts) {
             const container = document.getElementById('category-sidebar-list');
             const mobileContainer = document.getElementById('mobile-sidebar-nav-list');
-            const passedCats = JSON.parse(localStorage.getItem(lsKeys.passedCategories) || '[]');
+            const passedCats = KVTienDo.layBaiDaDat(sheetName, categoriesGlobal);
 
             let listHtml = '';
             categories.forEach(cat => {
@@ -928,13 +929,14 @@
         // ==========================================
         
         function checkCertificateUnlockStatus() {
-            const passedCats = JSON.parse(localStorage.getItem(lsKeys.passedCategories) || '[]');
+            const passedCats = KVTienDo.layBaiDaDat(sheetName, categoriesGlobal);
             const totalCats = categoriesGlobal.length;
             const certBtns = [document.getElementById('get-certificate-btn'), document.getElementById('mobile-get-certificate-btn')];
             certBtns.forEach(btn => {
                 if (!btn) return;
                 btn.innerHTML = `<i class="fa-solid fa-lock text-xs mr-1.5"></i> Nhận chứng chỉ (${passedCats.length}/${totalCats})`;
-                if (totalCats > 0 && passedCats.length >= totalCats) {
+                // Học viên đã được cấp chứng chỉ trước đó vẫn mở lại được
+                if (totalCats > 0 && (passedCats.length >= totalCats || localStorage.getItem(lsKeys.issuedCertificate))) {
                     btn.removeAttribute('disabled');
                     btn.className = "w-full bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white font-extrabold py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-xs shadow-lg btn-attention cursor-pointer";
                     btn.innerHTML = `<i class="fa-solid fa-award text-sm animate-bounce"></i> Nhận chứng chỉ 🎓`;
