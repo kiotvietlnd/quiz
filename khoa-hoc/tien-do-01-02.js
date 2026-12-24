@@ -31,7 +31,9 @@
                     "Website Bán Hàng": "KiotViet Web - Website cửa hàng",
                     "Ngành Điện thoại – Điện máy": "Ngành Điện thoại",
                     "Tích hợp Hãng vận chuyển": "Tích hợp Hãng vận chuyển (KShip)",
-                    "Kết nối tài khoản hãng vận chuyển (FW)": "Kết nối Tài khoản riêng của Hãng vận chuyển (FW)"
+                    "Kết nối tài khoản hãng vận chuyển (FW)": "Kết nối Tài khoản riêng của Hãng vận chuyển (FW)",
+                    "Quản lý Khách hàng": "Khách hàng",
+                    "Kết nối Sàn Thương mại điện tử": "Kết nối Sàn TMĐT"
             },
             "FNB": {
                     "Bước 1: Khởi tạo Phòng bàn": "Bước 1 - Khởi tạo phòng bàn",
@@ -128,7 +130,10 @@
                     "Máy Quét Mã Vạch": "Máy quét mã vạch",
                     "Màn Hình Hiển Thị QR": "Màn hiển thị QR",
                     "Ngăn Kéo Đựng Tiền": "Ngăn kéo đựng tiền",
-                    "Giá bán đã bao gồm thuế": "Giá bán sau thuế"
+                    "Giá bán đã bao gồm thuế": "Giá bán sau thuế",
+                    "Cập nhật Đặt phòng": "Cập nhật đặt phòng",
+                    "Hàng hóa thường": "Quản lý sản phẩm",
+                    "Hàng dịch vụ": "Quản lý hàng dịch vụ"
             }
     };
 
@@ -145,6 +150,21 @@
             return [];
         }
     }
+
+    // Trang Sales (kiotviet-*.html) và trang khóa 01 trước đây lưu chứng chỉ chung một khóa.
+    // Chuyển chứng chỉ "Đào tạo chuyên ngành" về khóa riêng của trang Sales.
+    ['Retail', 'FNB', 'Salon', 'Hotel'].forEach(function (nganh) {
+        const chung = 'KiotViet_Issued_Certificate_' + nganh + ' 01';
+        const rieng = 'KiotViet_Issued_Certificate_' + nganh + ' Sales';
+        try {
+            const luu = localStorage.getItem(chung);
+            const ten = luu ? String((JSON.parse(luu) || {}).courseName || '') : '';
+            if (ten.normalize('NFC').startsWith('Đào tạo chuyên ngành')) {
+                if (!localStorage.getItem(rieng)) localStorage.setItem(rieng, luu);
+                localStorage.removeItem(chung);
+            }
+        } catch (e) { /* dữ liệu cũ hỏng: để trang tự xử lý */ }
+    });
 
     window.KVTienDo = {
         layBaiDaDat: function (sheetName, danhSachBai) {

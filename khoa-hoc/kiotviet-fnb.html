@@ -333,8 +333,9 @@
     </div>
 
     <!-- LOGIC VẬN HÀNH TRẮC NGHIỆM -->
+    <script src="tien-do-01-02.js"></script>
     <script>
-        const spreadsheetId = '1AW-Gxzp_z2-_9nEEfpqy-4T9SHFxFThI3oaIVe7-ARM';
+        const spreadsheetId = '1F8D254649P2sVZCG_HQ7_Zh15jT6TOCFCfySNgHS6M8';
         const sheetName = 'FNB 01'; 
         const dataUrl = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
         const certDatabaseAppUrl = 'https://script.google.com/macros/s/AKfycbzMHULnGN2yDupA1rG5eadbR5_EU9iUjHbULR_D-36kvs5ZYmo8sVvJsCrBtoZNLuJr/exec';
@@ -353,7 +354,7 @@
             quizState: `KiotViet_Quiz_State_${sheetName}`,
             autoAdvance: `KiotViet_Auto_Advance_${sheetName}`,
             fontScale: `KiotViet_Font_Scale_${sheetName}`,
-            issuedCertificate: `KiotViet_Issued_Certificate_${sheetName}`
+            issuedCertificate: 'KiotViet_Issued_Certificate_FNB Sales'
         };
 
         let isAutoAdvance = localStorage.getItem(lsKeys.autoAdvance) !== 'false';
@@ -418,13 +419,23 @@
             }
         }
 
+        function cleanCategoryName(rawCategory) {
+            if (!rawCategory) return 'Chủ đề khác';
+            const str = rawCategory.toString().trim();
+            const dashIdx = str.indexOf(' - ');
+            if (dashIdx !== -1) {
+                return str.substring(dashIdx + 3).trim();
+            }
+            return str;
+        }
+
         function processQuizData(data) {
             if (!data || data.length === 0 || !data[0]) {
                 showErrorScreen("Bảng dữ liệu trống.");
                 return;
             }
 
-            const validKeys = ['A', 'B', 'C', 'D', 'E', 'F'];
+            const validLetters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
             allQuestions = [];
             const categories = new Set();
             const categoryCounts = {};
@@ -434,42 +445,93 @@
                 if (!row || row.length < 7) continue;
 
                 const col0Val = row[0] ? row[0].toString().trim() : '';
-                const col3Val = row[3] ? row[3].toString().trim() : '';
+                const col4Val = (row.length > 4 && row[4]) ? row[4].toString().trim() : '';
 
-                if (col0Val === 'Ngành Hàng' || col3Val.includes('Tiêu đề câu hỏi')) continue;
+                if (row.length >= 8 && (col0Val.toLowerCase().includes('loại câu hỏi') || col4Val.toLowerCase().includes('câu hỏi') || (col4Val !== '' && !col0Val.toLowerCase().includes('ngành')))) {
+                    if (col0Val.toLowerCase().includes('loại câu hỏi') || col4Val.toLowerCase() === 'câu hỏi' || col4Val === '') continue;
 
-                const category = row[1] ? row[1].toString().trim() : 'Chủ đề khác';
-                const questionText = row[3] ? row[3].toString().trim() : '';
-                if (questionText === '') continue;
-
-                const rawAnsKey = row[5] ? row[5].toString().trim().toUpperCase() : '';
-                const correctIndex = validKeys.indexOf(rawAnsKey);
-
-                const options = [];
-                for (let j = 6; j <= 11; j++) {
-                    if (j >= row.length) break;
-                    const optionText = row[j] ? row[j].toString().trim() : '';
-                    const optionKey = validKeys[j - 6];
-                    if (optionText !== '' && optionKey) {
-                        options.push({ text: optionText, key: optionKey });
+                    const rawCategory = row[1] ? row[1].toString().trim() : 'Chủ đề chung';
+                    const category = cleanCategoryName(rawCategory);
+                    const questionText = col4Val;
+                    const explanation = row[5] ? row[5].toString().trim() : '';
+                    const rawCorrectVal = row[6] ? row[6].toString().trim() : '';
+                    
+                    let correctNum = parseInt(rawCorrectVal, 10);
+                    if (isNaN(correctNum)) {
+                        const letterIdx = validLetters.indexOf(rawCorrectVal.toUpperCase());
+                        if (letterIdx !== -1) correctNum = letterIdx + 1;
                     }
-                }
 
-                if (correctIndex !== -1 && options.length >= 2) {
-                    categories.add(category);
-                    categoryCounts[category] = (categoryCounts[category] || 0) + 1;
-                    allQuestions.push({
-                        category: category,
-                        question: questionText,
-                        options: options,
-                        correctIndex: correctIndex,
-                        answerKey: rawAnsKey
-                    });
+                    const rawOptions = [];
+                    for (let j = 7; j < row.length; j++) {
+                        const optText = (row[j] !== null && row[j] !== undefined) ? row[j].toString().trim() : '';
+                        if (optText !== '') {
+                            const optIndex1Based = (j - 7) + 1;
+                            rawOptions.push({
+                                text: optText,
+                                isCorrect: (optIndex1Based === correctNum)
+                            });
+                        }
+                    }
+
+                    if (rawOptions.length >= 2) {
+                        const options = rawOptions.map((opt, idx) => ({
+                            key: validLetters[idx] || String.fromCharCode(65 + idx),
+                            text: opt.text,
+                            isCorrect: opt.isCorrect
+                        }));
+
+                        const correctIndex = options.findIndex(o => o.isCorrect);
+
+                        if (correctIndex !== -1) {
+                            categories.add(category);
+                            categoryCounts[category] = (categoryCounts[category] || 0) + 1;
+                            allQuestions.push({
+                                category: category,
+                                question: questionText,
+                                explanation: explanation,
+                                options: options,
+                                correctIndex: correctIndex,
+                                answerKey: options[correctIndex].key
+                            });
+                        }
+                    }
+                } else {
+                    const col3Val = row[3] ? row[3].toString().trim() : '';
+                    if (col0Val === 'Ngành Hàng' || col3Val.includes('Tiêu đề câu hỏi') || col3Val === '') continue;
+
+                    const category = row[1] ? cleanCategoryName(row[1].toString().trim()) : 'Chủ đề khác';
+                    const questionText = col3Val;
+                    const rawAnsKey = row[5] ? row[5].toString().trim().toUpperCase() : '';
+                    const correctIndex = validLetters.indexOf(rawAnsKey);
+
+                    const options = [];
+                    for (let j = 6; j <= 11; j++) {
+                        if (j >= row.length) break;
+                        const optionText = row[j] ? row[j].toString().trim() : '';
+                        const optionKey = validLetters[j - 6];
+                        if (optionText !== '' && optionKey) {
+                            options.push({ text: optionText, key: optionKey });
+                        }
+                    }
+
+                    if (correctIndex !== -1 && options.length >= 2) {
+                        categories.add(category);
+                        categoryCounts[category] = (categoryCounts[category] || 0) + 1;
+                        allQuestions.push({
+                            category: category,
+                            question: questionText,
+                            explanation: '',
+                            options: options,
+                            correctIndex: correctIndex,
+                            answerKey: rawAnsKey
+                        });
+                    }
                 }
             }
 
             if (allQuestions.length === 0) {
-                showErrorScreen("Không tìm thấy câu hỏi hợp lệ.");
+                showErrorScreen("Không tìm thấy câu hỏi hợp lệ trong sheet " + sheetName);
                 return;
             }
 
@@ -488,7 +550,7 @@
         function buildCategorySidebar(categories, counts) {
             const container = document.getElementById('category-sidebar-list');
             const mobileContainer = document.getElementById('mobile-sidebar-nav-list');
-            const passedCats = JSON.parse(localStorage.getItem(lsKeys.passedCategories) || '[]');
+            const passedCats = KVTienDo.layBaiDaDat(sheetName, categoriesGlobal);
 
             let listHtml = '';
             categories.forEach(cat => {
@@ -658,7 +720,6 @@
             const countSelect = document.querySelector('input[name="general-count"]:checked').value;
             const targetCount = parseInt(countSelect, 10);
 
-            // Gom nhóm câu hỏi theo từng Category
             const questionsByCat = {};
             categoriesGlobal.forEach(cat => { questionsByCat[cat] = []; });
             allQuestions.forEach(q => {
@@ -670,7 +731,6 @@
             let selectedPool = [];
             let remainingPool = [];
 
-            // Ưu tiên chọn 1 câu từ mỗi bài học trước nếu số lượng câu yêu cầu >= số lượng bài học
             if (targetCount >= categoriesGlobal.length) {
                 categoriesGlobal.forEach(cat => {
                     const catQuestions = shuffle([...questionsByCat[cat]]);
@@ -685,7 +745,6 @@
                 remainingPool = [...allQuestions];
             }
 
-            // Lấy thêm số câu ngẫu nhiên còn lại từ kho câu hỏi cho đủ targetCount
             remainingPool = shuffle(remainingPool);
             const needed = targetCount - selectedPool.length;
             if (needed > 0) {
@@ -870,9 +929,13 @@
                 const chosenOption = ans.question.options[ans.selectedIdx];
                 const chosenText = chosenOption ? `${chosenOption.key}. ${chosenOption.text}` : "Chưa trả lời";
 
+                let explanationHtml = ans.question.explanation 
+                    ? `<div class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200/60 text-xs text-[#0f2c59] mt-3"><span class="font-bold block mb-1 text-kvBlue"><i class="fa-solid fa-lightbulb"></i> Giải thích chi tiết:</span><span class="leading-relaxed">${ans.question.explanation}</span></div>` 
+                    : '';
+
                 let feedbackHtml = ans.isCorrect 
-                    ? `<div class="p-4 rounded-xl bg-emerald-50 text-sm text-emerald-800 mt-3"><span class="font-bold block mb-1">🎯 Bạn đã trả lời đúng:</span><span>${correctText}</span></div>`
-                    : `<div class="space-y-2 mt-3"><div class="p-4 rounded-xl bg-rose-50 text-sm text-rose-800"><span class="font-bold block mb-1">❌ Phương án bạn đã chọn:</span><span>${chosenText}</span></div><div class="p-4 rounded-xl bg-emerald-50 text-sm text-emerald-800"><span class="font-bold block mb-1">💡 Phương án đúng phải là:</span><span>${correctText}</span></div></div>`;
+                    ? `<div class="p-4 rounded-xl bg-emerald-50 text-sm text-emerald-800 mt-3"><span class="font-bold block mb-1">🎯 Bạn đã trả lời đúng:</span><span>${correctText}</span></div>${explanationHtml}`
+                    : `<div class="space-y-2 mt-3"><div class="p-4 rounded-xl bg-rose-50 text-sm text-rose-800"><span class="font-bold block mb-1">❌ Phương án bạn đã chọn:</span><span>${chosenText}</span></div><div class="p-4 rounded-xl bg-emerald-50 text-sm text-emerald-800"><span class="font-bold block mb-1">💡 Phương án đúng phải là:</span><span>${correctText}</span></div>${explanationHtml}</div>`;
 
                 card.className = `p-5 md:p-6 rounded-2xl border ${statusColorClasses} w-full text-left hover:shadow-md transition`;
                 card.innerHTML = `<div class="flex justify-between items-center mb-3 gap-2"><span class="text-xs bg-slate-100 text-slate-500 px-2.5 py-1 rounded font-bold">${ans.question.category}</span>${badgeHtml}</div><p class="font-black text-slate-800 text-sm md:text-base mb-4">${idx + 1}. ${ans.question.question}</p>${feedbackHtml}`;
@@ -899,13 +962,14 @@
         // ==========================================
         
         function checkCertificateUnlockStatus() {
-            const passedCats = JSON.parse(localStorage.getItem(lsKeys.passedCategories) || '[]');
+            const passedCats = KVTienDo.layBaiDaDat(sheetName, categoriesGlobal);
             const totalCats = categoriesGlobal.length;
             const certBtns = [document.getElementById('get-certificate-btn'), document.getElementById('mobile-get-certificate-btn')];
             certBtns.forEach(btn => {
                 if (!btn) return;
                 btn.innerHTML = `<i class="fa-solid fa-lock text-xs mr-1.5"></i> Nhận chứng chỉ (${passedCats.length}/${totalCats})`;
-                if (totalCats > 0 && passedCats.length >= totalCats) {
+                // Học viên đã được cấp chứng chỉ trước đó vẫn mở lại được
+                if (totalCats > 0 && (passedCats.length >= totalCats || localStorage.getItem(lsKeys.issuedCertificate))) {
                     btn.removeAttribute('disabled');
                     btn.className = "w-full bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white font-extrabold py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-xs shadow-lg btn-attention cursor-pointer";
                     btn.innerHTML = `<i class="fa-solid fa-award text-sm animate-bounce"></i> Nhận chứng chỉ 🎓`;
