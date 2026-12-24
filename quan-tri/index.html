@@ -58,7 +58,17 @@ details{margin-top:28px}summary{cursor:pointer;font-size:18px;font-weight:700;co
 #toast.on{opacity:1}
 #kho{position:absolute;left:-9999px;top:0;width:1200px;height:800px;overflow:hidden;visibility:hidden}
 #kho iframe{width:1200px;height:800px;border:0}
+body.lock{overflow:hidden}
+dialog{width:min(1600px,96vw);height:94vh;height:94dvh;max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(0,41,87,.35)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(0,20,45,.6)}
+.m-bar{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 18px;border-bottom:1px solid var(--line)}
+.m-bar h2{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-body{flex:1;position:relative;min-height:0}
+.m-body p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:var(--sub)}
+.m-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:900px){
+ dialog{width:100vw;height:100vh;height:100dvh;border-radius:0}.m-bar{padding-left:14px}.m-bar .btn{width:40px;padding:0}.m-bar .btn span{display:none}
  main{padding:20px 16px 48px}h1{font-size:22px}header{padding:8px 16px}.bar{position:static}.search{max-width:none}
  table,tbody,tr,td{display:block;width:100%}thead{display:none}
  tr{padding:12px 14px;border-top:1px solid var(--line)}tr:first-child{border-top:0}td{padding:2px 0;border:0}
@@ -88,6 +98,15 @@ details{margin-top:28px}summary{cursor:pointer;font-size:18px;font-weight:700;co
   <section id="sheet"></section>
   <details id="cu"><summary>Trang cũ, không còn trong danh sách sử dụng</summary><div id="ds-cu"></div></details>
 </main>
+<dialog id="modal" aria-labelledby="m-ten">
+  <div class="m-bar">
+    <h2 id="m-ten"></h2>
+    <button class="btn" id="m-chep" type="button" title="Sao chép link quiz" aria-label="Sao chép link quiz"><i class="fa-regular fa-copy"></i><span>Sao chép link</span></button>
+    <a class="btn" id="m-tab" target="_blank" rel="noopener noreferrer" title="Mở tab mới" aria-label="Mở tab mới"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Mở tab mới</span></a>
+    <button class="btn" id="m-dong" type="button" title="Đóng" aria-label="Đóng"><i class="fa-solid fa-xmark"></i><span>Đóng</span></button>
+  </div>
+  <div class="m-body" id="m-than"></div>
+</dialog>
 <div id="kho" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 
@@ -187,14 +206,14 @@ $('#ds').innerHTML = NHOM.map(n => `<section data-n="${n.id}"><h2>${n.ten}</h2><
   <table><thead><tr><th>Trang ôn tập</th><th>Số lượng</th><th>Tình trạng</th><th><span hidden>Thao tác</span></th></tr></thead><tbody>${TRANG.filter(t => t.nhom === n.id).map(t => `
   <tr data-t="${t.tep}"><td><b>${esc(t.ten)}</b>${t.chu ? ` <span class="warn">(${t.chu})</span>` : ''}<small>${TEN[t.sheet]}, tab ${esc(t.tab)}</small></td>
   <td class="num" data-so></td><td data-tt></td>
-  <td><div class="act"><a class="btn" href="${QUIZ}khoa-hoc/${t.tep}" ${ngoai}><i class="fa-solid fa-play"></i>Mở quiz</a>
+  <td><div class="act"><a class="btn" href="${QUIZ}khoa-hoc/${t.tep}" data-quiz="${esc(t.ten)}" ${ngoai}><i class="fa-solid fa-play"></i>Mở quiz</a>
   <a class="btn" href="${linkSheet(t.sheet, t.gid)}" ${ngoai}><i class="fa-solid fa-table"></i>Mở Sheet</a>
   <button class="btn ic" type="button" data-chep="${QUIZ}khoa-hoc/${t.tep}" title="Sao chép link quiz" aria-label="Sao chép link quiz ${esc(t.ten)}"><i class="fa-regular fa-copy"></i></button></div></td></tr>`).join('')}</tbody></table></section>`).join('');
 $('#sheet').innerHTML = `<h2>Sheet liên quan</h2><p class="sm">Quyền xem và sửa do từng Sheet trên Google Drive quy định.</p>
   <table class="sheets"><thead><tr><th>Sheet</th><th>Dùng để làm gì</th><th><span hidden>Thao tác</span></th></tr></thead><tbody>${DS_SHEET.map(([k, ten, mo, tabs]) => `
   <tr><td><b>${ten}</b></td><td>${mo}${tabs.length ? `<div class="links">${tabs.map(([t, g]) => `<a href="${linkSheet(k, g)}" ${ngoai}>${t}</a>`).join('')}</div>` : ''}</td>
   <td><div class="act"><a class="btn" href="${linkSheet(k)}" ${ngoai}><i class="fa-solid fa-table"></i>Mở Sheet</a></div></td></tr>`).join('')}</tbody></table>`;
-$('#ds-cu').innerHTML = DS_CU.map(([t, m, l]) => `<section><h2>${t}</h2><p class="sm">${m}</p><div class="links">${l.map(([a, b]) => `<a href="${QUIZ}${b}" ${ngoai}>${a}</a>`).join('')}</div></section>`).join('');
+$('#ds-cu').innerHTML = DS_CU.map(([t, m, l]) => `<section><h2>${t}</h2><p class="sm">${m}</p><div class="links">${l.map(([a, b]) => `<a href="${QUIZ}${b}" data-quiz="${esc(t + ': ' + a)}" ${ngoai}>${a}</a>`).join('')}</div></section>`).join('');
 
 function ve() {
   TRANG.forEach(t => {
@@ -259,9 +278,28 @@ $('#loc').onclick = e => {
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-chep]'); if (!b) return;
   let ok = true; try { await navigator.clipboard.writeText(b.dataset.chep); } catch (x) { ok = false; }
-  const t = $('#toast'); t.textContent = ok ? 'Đã sao chép link' : 'Chưa sao chép được, hãy mở quiz rồi chép từ thanh địa chỉ';
+  const t = $('#toast'); ($('#modal').open ? $('#modal') : document.body).append(t); // popup che phần còn lại của trang
+  t.textContent = ok ? 'Đã sao chép link' : 'Chưa sao chép được, hãy mở quiz rồi chép từ thanh địa chỉ';
   t.classList.add('on'); clearTimeout(t.h); t.h = setTimeout(() => t.classList.remove('on'), 1800);
 });
+// ===== POPUP: quiz mở ngay trong trang; Ctrl/Shift + bấm hoặc bấm chuột giữa vẫn mở tab mới =====
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-quiz]');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  $('#m-ten').textContent = a.dataset.quiz;
+  $('#m-tab').href = a.href;
+  $('#m-chep').dataset.chep = a.href;
+  const f = document.createElement('iframe');
+  f.title = a.dataset.quiz; f.allow = 'clipboard-write; fullscreen'; f.src = a.href;
+  $('#m-than').innerHTML = '<p>Đang mở trang ôn tập...</p>';
+  $('#m-than').append(f);
+  document.body.classList.add('lock');
+  $('#modal').showModal();
+});
+$('#m-tab').onclick = () => $('#modal').close();
+$('#m-dong').onclick = () => $('#modal').close();
+$('#modal').addEventListener('close', () => { $('#m-than').innerHTML = ''; document.body.classList.remove('lock'); });
 ve();
 </script>
 </body>
