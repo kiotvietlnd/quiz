@@ -15,46 +15,70 @@
 :root{--blue:#166def;--navy:#002957;--line:#e2e8f0;--sub:#526077;--ok:#047a2e;--warn:#b45309;--err:#b91c1c}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,'Segoe UI',Arial,sans-serif;background:#f8fafc;color:#0f172a;font-size:15px;line-height:1.5}
-a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #93c5fd;outline-offset:1px}
-header{background:#0070f4;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 24px}
+header{background:#0070f4;height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px}
 .logo{background:#fff;border-radius:9px;padding:6px 11px;display:inline-flex}.logo img{height:20px;display:block}
-header span{color:#fff;font-weight:600;text-align:right;text-wrap:balance}
-main{max-width:1160px;margin:0 auto;padding:28px 24px 64px}
+header span{color:#fff;font-weight:600;font-size:15px;line-height:1.3;text-align:right;text-wrap:balance}
+.app{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:#e9eef5;border-right:1px solid #cfd8e3;padding:0 12px 84px;scrollbar-width:thin}
+.search{position:sticky;top:0;background:#e9eef5;display:block;padding:16px 0 10px;z-index:2}
+.search i{position:absolute;left:13px;top:29px;color:#64748b;font-size:14px}
+.search input{width:100%;height:42px;padding:0 10px 0 36px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}
+#nav button,#nav a.main{position:relative;border:1px solid #cbd5e1;background:#fff;border-radius:8px;min-height:32px;padding:3px 6px;font-size:13.5px;font-weight:600;color:#1e293b;cursor:pointer;text-align:center;white-space:nowrap}
+#nav button:hover,#nav a.main:hover{border-color:var(--blue);color:#1258c2;background:#f1f6ff}
+#nav button[aria-current=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#nav .main{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:0 12px;margin-bottom:6px;font-size:14.5px;text-align:left}
+#nav .main.end{margin:8px 0 0}#nav .main.end.first{margin-top:14px}
+#nav .main i{width:18px;text-align:center;color:var(--blue)}#nav [aria-current=true] i{color:#fff}
+#nav .main small{margin-left:auto;background:#e2e8f0;color:#334155;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+#nav .main small.hot{background:#b45309;color:#fff}
+#nav [aria-current=true] small{background:rgba(255,255,255,.22);color:#fff}
+#nav .main .ext{margin-left:auto;width:auto;font-size:12px;color:#64748b}
+#nav section{background:#fff;border:1px solid #cfd8e3;border-radius:12px;overflow:hidden;margin-top:12px}
+#nav h2{margin:0;padding:7px 12px;background:var(--navy);color:#fff;font-size:14.5px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#nav h2 small{font-size:12px;font-weight:600;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums}
+#nav .lo{padding:8px 10px 9px;display:flex;flex-direction:column;gap:6px}
+#nav .grp-all{width:100%;display:flex;align-items:center;justify-content:space-between;padding:4px 10px;font-size:13.5px}
+#nav .grp-all span.cnt{font-size:12px;font-weight:600;color:#64748b;font-variant-numeric:tabular-nums}
+#nav .grp-all[aria-current=true] span.cnt{color:rgba(255,255,255,.85)}
+#nav .row{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:5px}
+#nav .dot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:#d97706;border:1.5px solid #fff}
+#nav .key{margin:10px 4px 0;font-size:12.5px;color:#475569;display:flex;align-items:center;gap:7px}#nav .key .dot{position:static}
+#pick{display:none}
+main{padding:28px 40px 56px;max-width:1080px}
 h1{margin:0;font-size:26px;line-height:1.25;color:var(--navy);font-weight:800;text-wrap:balance}
 .meta{margin:6px 0 0;color:var(--sub)}
-.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-start;justify-content:space-between}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 13px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font-weight:600;font-size:14px;white-space:nowrap;cursor:pointer}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between;margin-bottom:22px}.top>div:first-child{flex:1 1 380px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 13px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font-weight:600;font-size:14px;white-space:nowrap;color:var(--navy);cursor:pointer}
 .btn:hover{background:#eef4ff;border-color:var(--blue)}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.pri:hover{background:#1258c2}
 .btn[disabled]{opacity:.7;cursor:progress}
 .btn.ic{width:36px;padding:0}
-.bar{position:sticky;top:0;z-index:5;background:#f8fafc;padding:18px 0 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.search{position:relative;flex:1 1 260px;max-width:360px}
-.search i{position:absolute;left:13px;top:14px;color:#64748b;font-size:14px}
-.search input{width:100%;height:42px;padding:0 10px 0 36px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{min-height:36px;padding:0 13px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font-weight:600;font-size:14px;cursor:pointer}
-.chips button:hover{border-color:var(--blue)}
-.chips [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-section{margin-top:20px}
-h2{margin:0;font-size:18px;color:var(--navy);font-weight:700}
-.sm{margin:2px 0 8px;color:var(--sub);font-size:14px}
+section.blk{margin-top:24px}
+section.blk:first-child{margin-top:0}
+section.blk h2{margin:0;font-size:18px;color:var(--navy);font-weight:700}
+.sm{margin:3px 0 10px;color:var(--sub);font-size:14px}
 table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;table-layout:fixed}
 th{font-size:13px;font-weight:600;color:var(--sub);text-align:left;padding:9px 16px;background:#f1f5f9}
 td{padding:9px 16px;border-top:1px solid var(--line);vertical-align:middle}
-th:nth-child(2){width:130px}th:nth-child(3){width:250px}th:nth-child(4){width:310px}
-td b{font-weight:600}td small{display:block;color:var(--sub);font-size:13px}
+tbody tr:hover td{background:#f8fafc}
+th:nth-child(2){width:115px}th:nth-child(3){width:215px}th:nth-child(4){width:295px}
+td b{font-weight:600;color:#0f172a}td small{display:block;color:var(--sub);font-size:13px}
 .num{font-variant-numeric:tabular-nums}
-.st{font-weight:600;font-size:14px}.st i{width:18px}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px}.st i{width:16px;text-align:center}
 .ok{color:var(--ok)}.warn{color:var(--warn)}.err{color:var(--err)}.wait{color:var(--sub)}
 .act{display:flex;gap:6px;justify-content:flex-end}
-.sheets td:first-child{width:auto}.sheets th:nth-child(2){width:auto}.sheets th:nth-child(3){width:160px}
-.links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}.links a{color:#1258c2;font-weight:600;font-size:14px}.links a:hover{text-decoration:underline}
-details{margin-top:28px}summary{cursor:pointer;font-size:18px;font-weight:700;color:var(--navy)}
-.empty{padding:36px;text-align:center;color:var(--sub);background:#fff;border:1px dashed #cbd5e1;border-radius:12px;margin-top:20px}
+.sheets th:nth-child(1){width:240px}.sheets th:nth-child(2){width:auto}.sheets th:nth-child(3){width:145px}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}.links a{color:#1258c2;font-weight:600;font-size:14px}.links a:hover{text-decoration:underline}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:12px}
+.card h3{margin:0;font-size:16.5px;font-weight:700;color:var(--navy)}
+.card .sm{margin:3px 0 10px}
+.card .links a{display:inline-flex;align-items:center;min-height:32px;padding:2px 11px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:var(--navy);font-size:13.5px}
+.card .links a:hover{background:#eef4ff;border-color:var(--blue);color:#1258c2;text-decoration:none}
+.empty{padding:36px;text-align:center;color:var(--sub);background:#fff;border:1px dashed #cbd5e1;border-radius:12px;margin-top:12px}
 [hidden]{display:none!important}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 #toast.on{opacity:1}
 #kho{position:absolute;left:-9999px;top:0;width:1200px;height:800px;overflow:hidden;visibility:hidden}
 #kho iframe{width:1200px;height:800px;border:0}
@@ -63,16 +87,22 @@ dialog{width:min(1600px,96vw);height:94vh;height:94dvh;max-width:none;max-height
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:rgba(0,20,45,.6)}
 .m-bar{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 18px;border-bottom:1px solid var(--line)}
-.m-bar h2{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-bar h2{margin:0;flex:1;min-width:0;font-size:15px;font-weight:700;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-bar button,.m-bar a{height:38px;min-width:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;padding:0 11px;font-weight:600;font-size:13px;color:var(--navy);cursor:pointer;white-space:nowrap}
+.m-bar button:hover,.m-bar a:hover{background:#f1f5f9}
 .m-body{flex:1;position:relative;min-height:0}
 .m-body p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:var(--sub)}
-.m-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-@media(max-width:900px){
- dialog{width:100vw;height:100vh;height:100dvh;border-radius:0}.m-bar{padding-left:14px}.m-bar .btn{width:40px;padding:0}.m-bar .btn span{display:none}
- main{padding:20px 16px 48px}h1{font-size:22px}header{padding:8px 16px}.bar{position:static}.search{max-width:none}
+.m-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+@media(max-width:860px){
+ header{padding:0 16px}.app{display:block}
+ aside{position:static;height:auto;border:0;border-bottom:1px solid var(--line);padding:12px 16px}
+ #nav{display:none}.search{position:relative;padding:0}.search i{top:14px}
+ #pick{display:block;width:100%;height:44px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;padding:0 10px;font-weight:600;margin-bottom:10px}
+ main{padding:20px 16px 40px}h1{font-size:22px}.top>div:first-child{flex-basis:100%}
  table,tbody,tr,td{display:block;width:100%}thead{display:none}
  tr{padding:12px 14px;border-top:1px solid var(--line)}tr:first-child{border-top:0}td{padding:2px 0;border:0}
  .act{justify-content:flex-start;flex-wrap:wrap;margin-top:8px}.btn{min-height:40px}.btn.ic{width:40px}
+ dialog{width:100vw;height:100vh;height:100dvh;border-radius:0}.m-bar{padding-left:12px}.m-bar span{display:none}
 }
 </style>
 </head>
@@ -81,29 +111,32 @@ dialog::backdrop{background:rgba(0,20,45,.6)}
   <a class="logo" href="https://kiotvietlnd.github.io/elearning/chuyen-de/" target="_blank" rel="noopener" title="Mở trang theo dõi khóa học"><img src="https://logo.kiotviet.vn/KiotViet-Logo-Horizontal.svg" alt="KiotViet"></a>
   <span>Quản trị trang ôn tập trắc nghiệm</span>
 </header>
+<div class="app">
+<aside>
+  <select id="pick" aria-label="Chọn danh mục"></select>
+  <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="tim" type="search" placeholder="Tìm trang quiz hoặc tab Sheet" aria-label="Tìm trang quiz hoặc tab Sheet"></label>
+  <nav id="nav" aria-label="Danh mục trang ôn tập"></nav>
+</aside>
 <main>
   <div class="top">
     <div>
-      <h1>Hệ thống trang ôn tập và Sheet câu hỏi</h1>
+      <h1 id="tieu-de">Hệ thống trang ôn tập và Sheet câu hỏi</h1>
       <p class="meta" id="tong" aria-live="polite"></p>
     </div>
     <button class="btn pri" id="kiem" type="button"><i class="fa-solid fa-rotate"></i> <span>Kiểm tra lại tất cả</span></button>
   </div>
-  <div class="bar">
-    <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="tim" type="search" placeholder="Tìm trang hoặc tab Sheet" aria-label="Tìm trang hoặc tab Sheet"></label>
-    <div class="chips" id="loc"></div>
-  </div>
   <div id="ds"></div>
+  <section class="blk" id="sheet" hidden></section>
+  <section class="blk" id="cu" hidden></section>
   <p class="empty" id="trong" hidden>Không tìm thấy trang nào. Hãy thử từ khóa khác.</p>
-  <section id="sheet"></section>
-  <details id="cu"><summary>Trang cũ, không còn trong danh sách sử dụng</summary><div id="ds-cu"></div></details>
 </main>
+</div>
 <dialog id="modal" aria-labelledby="m-ten">
   <div class="m-bar">
     <h2 id="m-ten"></h2>
-    <button class="btn" id="m-chep" type="button" title="Sao chép link quiz" aria-label="Sao chép link quiz"><i class="fa-regular fa-copy"></i><span>Sao chép link</span></button>
-    <a class="btn" id="m-tab" target="_blank" rel="noopener noreferrer" title="Mở tab mới" aria-label="Mở tab mới"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Mở tab mới</span></a>
-    <button class="btn" id="m-dong" type="button" title="Đóng" aria-label="Đóng"><i class="fa-solid fa-xmark"></i><span>Đóng</span></button>
+    <button id="m-chep" type="button" title="Sao chép link quiz" aria-label="Sao chép link quiz"><i class="fa-regular fa-copy"></i><span>Sao chép link</span></button>
+    <a id="m-tab" target="_blank" rel="noopener noreferrer" title="Mở tab mới" aria-label="Mở tab mới"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Mở tab mới</span></a>
+    <button id="m-dong" type="button" title="Đóng" aria-label="Đóng"><i class="fa-solid fa-xmark"></i><span>Đóng</span></button>
   </div>
   <div class="m-body" id="m-than"></div>
 </dialog>
@@ -191,6 +224,30 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const linkSheet = (k, gid) => `https://docs.google.com/spreadsheets/d/${SHEET[k]}/edit` + (gid === undefined ? '' : `?gid=${gid}#gid=${gid}`);
 const ngoai = 'target="_blank" rel="noopener noreferrer"';
 const TRANG = NHOM.flatMap(n => n.ds.map(d => ({ nhom: n.id, ten: d[0], tep: d[1], sheet: d[2], tab: d[3], gid: d[4], bai: d[5], cau: d[6], chu: d[7] || '', tt: d[8] || 'ok' })));
+const SUB = {
+  cn: [
+    ['cn:retail', 'Retail', t => t.nhom === 'cn' && t.tep.startsWith('retail-')],
+    ['cn:fnb', 'FNB', t => t.nhom === 'cn' && t.tep.startsWith('fnb-')],
+    ['cn:salon', 'Salon', t => t.nhom === 'cn' && t.tep.startsWith('salon-')],
+    ['cn:hotel', 'Hotel', t => t.nhom === 'cn' && t.tep.startsWith('hotel-')]
+  ],
+  kt: [
+    ['kt:ketoan', 'Kế toán', t => t.nhom === 'kt' && t.tep.startsWith('ke-toan-')],
+    ['kt:kivia', 'Kivia', t => t.nhom === 'kt' && t.tep === 'kivia'],
+    ['kt:cm', 'KVCM', t => t.nhom === 'kt' && t.tep === 'channel-manager']
+  ],
+  cb: [
+    ['cb:cu', 'Đang dùng', t => t.nhom === 'cb' && t.sheet === 'cu'],
+    ['cb:thu', 'Đề mới', t => t.nhom === 'cb' && t.sheet === 'thu']
+  ],
+  tk: [
+    ['tk:retail', 'Retail', t => t.nhom === 'tk' && t.tep.startsWith('retail-')],
+    ['tk:fnb', 'FNB', t => t.nhom === 'tk' && t.tep.startsWith('fnb-')]
+  ]
+};
+const SUB_MAP = Object.fromEntries(Object.values(SUB).flat().map(([k, ten, fn]) => [k, { ten, fn }]));
+const NHOM_MAP = Object.fromEntries(NHOM.map(n => [n.id, n]));
+const bo = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
 let lucKiem = NGAY, loc = 'all';
 
 function trangThai(t) {
@@ -201,19 +258,91 @@ function trangThai(t) {
 }
 const soCau = t => t.cau ? `<b>${t.bai}</b> bài<small>${t.cau} câu</small>` : '<span class="wait">Chưa có</span>';
 
-$('#loc').innerHTML = [['all', 'Tất cả'], ...NHOM.map(n => [n.id, n.ten]), ['loi', 'Cần xử lý']].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === 'all'}">${t}</button>`).join('');
-$('#ds').innerHTML = NHOM.map(n => `<section data-n="${n.id}"><h2>${n.ten}</h2><p class="sm">${n.mo || ''}</p>
+// Dựng thanh bên & dropdown mobile
+$('#nav').innerHTML =
+  `<button type="button" class="main" data-k="all"><i class="fa-solid fa-table-list"></i>Tổng quan<small>${TRANG.length}</small></button>` +
+  NHOM.map(n => {
+    const subs = SUB[n.id] || [];
+    return `<section data-grp="${n.id}"><h2><span>${esc(n.ten)}</span><small>${n.ds.length}</small></h2><div class="lo">` +
+      `<button type="button" class="grp-all" data-k="${n.id}"><span>Xem cả nhóm</span><span class="cnt">${n.ds.length} trang</span></button>` +
+      (subs.length ? `<div class="row" style="--n:${subs.length}">${subs.map(([k, ten]) => `<button type="button" data-k="${k}">${esc(ten)}</button>`).join('')}</div>` : '') +
+      `</div></section>`;
+  }).join('') +
+  `<p class="key" id="key-loi" hidden><span class="dot"></span>Nhóm có trang cần xử lý</p>` +
+  `<button type="button" class="main end first" data-k="sheet"><i class="fa-solid fa-table"></i>Sheet liên quan<small>${DS_SHEET.length}</small></button>` +
+  `<button type="button" class="main end" data-k="cu"><i class="fa-solid fa-box-archive"></i>Trang cũ<small>${DS_CU.reduce((s, x) => s + x[2].length, 0)}</small></button>` +
+  `<button type="button" class="main end" data-k="loi" id="nav-loi"><i class="fa-solid fa-circle-exclamation"></i>Cần xử lý<small id="cnt-loi">0</small></button>` +
+  `<a class="main end" href="https://kiotvietlnd.github.io/elearning/chuyen-de/" target="_blank" rel="noopener"><i class="fa-solid fa-graduation-cap"></i>Tổng hợp khóa học<i class="fa-solid fa-arrow-up-right-from-square ext"></i></a>`;
+
+$('#pick').innerHTML =
+  `<option value="all">Tổng quan (${TRANG.length} trang)</option>` +
+  NHOM.map(n => {
+    const subs = SUB[n.id] || [];
+    return `<optgroup label="${esc(n.ten)}"><option value="${n.id}">Tất cả ${esc(n.ten)} (${n.ds.length})</option>` +
+      subs.map(([k, ten]) => `<option value="${k}">${esc(n.ten)} · ${esc(ten)}</option>`).join('') + `</optgroup>`;
+  }).join('') +
+  `<optgroup label="Khác"><option value="sheet">Sheet liên quan (${DS_SHEET.length})</option><option value="cu">Trang cũ</option><option value="loi">Cần xử lý</option></optgroup>`;
+
+// Dựng các bảng nội dung
+$('#ds').innerHTML = NHOM.map(n => `<section class="blk" data-n="${n.id}"><h2>${esc(n.ten)}</h2>${n.mo ? `<p class="sm">${esc(n.mo)}</p>` : ''}
   <table><thead><tr><th>Trang ôn tập</th><th>Số lượng</th><th>Tình trạng</th><th><span hidden>Thao tác</span></th></tr></thead><tbody>${TRANG.filter(t => t.nhom === n.id).map(t => `
-  <tr data-t="${t.tep}"><td><b>${esc(t.ten)}</b>${t.chu ? ` <span class="warn">(${t.chu})</span>` : ''}<small>${TEN[t.sheet]}, tab ${esc(t.tab)}</small></td>
+  <tr data-t="${t.tep}"><td><b>${esc(t.ten)}</b>${t.chu ? ` <span class="warn">(${esc(t.chu)})</span>` : ''}<small>${TEN[t.sheet]}, tab ${esc(t.tab)}</small></td>
   <td class="num" data-so></td><td data-tt></td>
   <td><div class="act"><a class="btn" href="${QUIZ}khoa-hoc/${t.tep}" data-quiz="${esc(t.ten)}" ${ngoai}><i class="fa-solid fa-play"></i>Mở quiz</a>
   <a class="btn" href="${linkSheet(t.sheet, t.gid)}" ${ngoai}><i class="fa-solid fa-table"></i>Mở Sheet</a>
   <button class="btn ic" type="button" data-chep="${QUIZ}khoa-hoc/${t.tep}" title="Sao chép link quiz" aria-label="Sao chép link quiz ${esc(t.ten)}"><i class="fa-regular fa-copy"></i></button></div></td></tr>`).join('')}</tbody></table></section>`).join('');
+
 $('#sheet').innerHTML = `<h2>Sheet liên quan</h2><p class="sm">Quyền xem và sửa do từng Sheet trên Google Drive quy định.</p>
   <table class="sheets"><thead><tr><th>Sheet</th><th>Dùng để làm gì</th><th><span hidden>Thao tác</span></th></tr></thead><tbody>${DS_SHEET.map(([k, ten, mo, tabs]) => `
-  <tr><td><b>${ten}</b></td><td>${mo}${tabs.length ? `<div class="links">${tabs.map(([t, g]) => `<a href="${linkSheet(k, g)}" ${ngoai}>${t}</a>`).join('')}</div>` : ''}</td>
+  <tr data-s="${k}" data-search="${esc(bo([ten, mo, ...tabs.map(x => x[0])].join(' ')))}"><td><b>${esc(ten)}</b></td><td>${esc(mo)}${tabs.length ? `<div class="links">${tabs.map(([t, g]) => `<a href="${linkSheet(k, g)}" ${ngoai}>${esc(t)}</a>`).join('')}</div>` : ''}</td>
   <td><div class="act"><a class="btn" href="${linkSheet(k)}" ${ngoai}><i class="fa-solid fa-table"></i>Mở Sheet</a></div></td></tr>`).join('')}</tbody></table>`;
-$('#ds-cu').innerHTML = DS_CU.map(([t, m, l]) => `<section><h2>${t}</h2><p class="sm">${m}</p><div class="links">${l.map(([a, b]) => `<a href="${QUIZ}${b}" data-quiz="${esc(t + ': ' + a)}" ${ngoai}>${a}</a>`).join('')}</div></section>`).join('');
+
+$('#cu').innerHTML = `<h2>Trang cũ, không còn trong danh sách sử dụng</h2><p class="sm">Lưu tham khảo lịch sử; các trang đang dùng nằm ở mục Tổng quan.</p>` +
+  DS_CU.map(([t, m, l], i) => `<div class="card" data-cu="${i}" data-search="${esc(bo([t, m, ...l.map(x => x[0])].join(' ')))}"><h3>${esc(t)}</h3><p class="sm">${esc(m)}</p><div class="links">${l.map(([a, b]) => `<a href="${QUIZ}${b}" data-quiz="${esc(t + ': ' + a)}" ${ngoai}>${esc(a)}</a>`).join('')}</div></div>`).join('');
+
+function khopLoc(t) {
+  if (loc === 'all') return true;
+  if (loc === 'loi') return t.tt === 'err';
+  if (NHOM_MAP[loc]) return t.nhom === loc;
+  if (SUB_MAP[loc]) return SUB_MAP[loc].fn(t);
+  return false;
+}
+
+function tieuDeHienTai(qRaw) {
+  if (qRaw) return `Kết quả tìm “${qRaw}”`;
+  if (loc === 'all') return 'Hệ thống trang ôn tập và Sheet câu hỏi';
+  if (loc === 'sheet') return 'Sheet liên quan';
+  if (loc === 'cu') return 'Trang cũ, không còn sử dụng';
+  if (loc === 'loi') return 'Trang cần xử lý';
+  if (NHOM_MAP[loc]) return NHOM_MAP[loc].ten;
+  if (SUB_MAP[loc]) {
+    const p = loc.split(':')[0];
+    return `${NHOM_MAP[p].ten} · ${SUB_MAP[loc].ten}`;
+  }
+  return 'Hệ thống trang ôn tập và Sheet câu hỏi';
+}
+
+function capNhatNav() {
+  const loi = TRANG.filter(t => t.tt === 'err').length;
+  const cnt = $('#cnt-loi');
+  cnt.textContent = loi;
+  cnt.classList.toggle('hot', loi > 0);
+  $('#key-loi').hidden = loi === 0;
+  document.querySelectorAll('#nav button[data-k]').forEach(b => {
+    const k = b.dataset.k;
+    let hasErr = false;
+    if (NHOM_MAP[k]) hasErr = TRANG.some(t => t.nhom === k && t.tt === 'err');
+    else if (SUB_MAP[k]) hasErr = TRANG.some(t => SUB_MAP[k].fn(t) && t.tt === 'err');
+    const oldDot = b.querySelector('.dot');
+    if (hasErr && !oldDot) {
+      const d = document.createElement('span');
+      d.className = 'dot';
+      b.appendChild(d);
+    } else if (!hasErr && oldDot) {
+      oldDot.remove();
+    }
+  });
+}
 
 function ve() {
   TRANG.forEach(t => {
@@ -223,22 +352,88 @@ function ve() {
   });
   const loi = TRANG.filter(t => t.tt === 'err').length;
   $('#tong').innerHTML = `${TRANG.length} trang, ${loi ? `<span class="err"><b>${loi} trang cần xử lý</b></span>` : 'tất cả hoạt động'}. Kiểm tra lần cuối: ${lucKiem}.`;
+  capNhatNav();
   locTrang();
 }
-const bo = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+
 function locTrang() {
-  const q = bo($('#tim').value.trim()); let thay = 0;
-  document.querySelectorAll('#ds section').forEach(s => {
-    let n = 0;
-    s.querySelectorAll('tbody tr').forEach(r => {
-      const t = TRANG.find(x => x.tep === r.dataset.t);
-      const hop = (loc === 'all' || loc === t.nhom || (loc === 'loi' && t.tt === 'err')) && bo([t.ten, t.tep, t.tab, s.querySelector('h2').textContent].join(' ')).includes(q);
-      r.hidden = !hop; n += hop;
+  const qRaw = $('#tim').value.trim();
+  const q = bo(qRaw);
+  $('#tieu-de').textContent = tieuDeHienTai(qRaw);
+  document.querySelectorAll('#nav button[data-k]').forEach(b => b.setAttribute('aria-current', !q && b.dataset.k === loc));
+  $('#pick').value = loc;
+
+  let thay = 0;
+  if (q) {
+    // Tìm trên toàn bộ trang quiz, Sheet liên quan và Trang cũ
+    $('#ds').hidden = false;
+    document.querySelectorAll('#ds section').forEach(s => {
+      let n = 0;
+      const tenNhom = s.querySelector('h2').textContent;
+      s.querySelectorAll('tbody tr').forEach(r => {
+        const t = TRANG.find(x => x.tep === r.dataset.t);
+        const hop = bo([t.ten, t.tep, t.tab, TEN[t.sheet], tenNhom].join(' ')).includes(q);
+        r.hidden = !hop;
+        n += hop ? 1 : 0;
+      });
+      s.hidden = !n;
+      thay += n;
     });
-    s.hidden = !n; thay += n;
-  });
+    let sCount = 0;
+    document.querySelectorAll('#sheet tbody tr').forEach(r => {
+      const hop = r.dataset.search.includes(q);
+      r.hidden = !hop;
+      sCount += hop ? 1 : 0;
+    });
+    $('#sheet').hidden = sCount === 0;
+    thay += sCount;
+
+    let cCount = 0;
+    document.querySelectorAll('#cu .card').forEach(c => {
+      const hop = c.dataset.search.includes(q);
+      c.hidden = !hop;
+      cCount += hop ? 1 : 0;
+    });
+    $('#cu').hidden = cCount === 0;
+    thay += cCount;
+  } else if (loc === 'sheet') {
+    $('#ds').hidden = true;
+    $('#cu').hidden = true;
+    $('#sheet').hidden = false;
+    document.querySelectorAll('#sheet tbody tr').forEach(r => { r.hidden = false; });
+    thay = DS_SHEET.length;
+  } else if (loc === 'cu') {
+    $('#ds').hidden = true;
+    $('#sheet').hidden = true;
+    $('#cu').hidden = false;
+    document.querySelectorAll('#cu .card').forEach(c => { c.hidden = false; });
+    thay = DS_CU.length;
+  } else {
+    $('#ds').hidden = false;
+    $('#sheet').hidden = true;
+    $('#cu').hidden = true;
+    document.querySelectorAll('#ds section').forEach(s => {
+      let n = 0;
+      s.querySelectorAll('tbody tr').forEach(r => {
+        const t = TRANG.find(x => x.tep === r.dataset.t);
+        const hop = khopLoc(t);
+        r.hidden = !hop;
+        n += hop ? 1 : 0;
+      });
+      s.hidden = !n;
+      thay += n;
+    });
+  }
+
   $('#trong').hidden = thay > 0;
   $('#trong').textContent = loc === 'loi' && !q ? 'Không có trang nào cần xử lý.' : 'Không tìm thấy trang nào. Hãy thử từ khóa khác.';
+}
+
+function chonLoc(k) {
+  loc = k;
+  if ($('#tim').value) $('#tim').value = '';
+  locTrang();
+  window.scrollTo(0, 0);
 }
 
 // ===== KIỂM TRA: mở từng trang trong khung ẩn và đếm câu hỏi thực sự hiện cho học viên =====
@@ -262,6 +457,7 @@ function kiemMot(t) {
     }, 300);
   });
 }
+
 $('#kiem').onclick = async () => {
   const b = $('#kiem'), chu = b.querySelector('span'), hang = [...TRANG]; let dem = 0;
   b.disabled = true; TRANG.forEach(t => t.tt = 'wait'); ve();
@@ -270,11 +466,14 @@ $('#kiem').onclick = async () => {
   lucKiem = new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
   b.disabled = false; chu.textContent = 'Kiểm tra lại tất cả'; ve();
 };
+
 $('#tim').oninput = locTrang;
-$('#loc').onclick = e => {
-  const b = e.target.closest('button'); if (!b) return; loc = b.dataset.k;
-  document.querySelectorAll('#loc button').forEach(x => x.setAttribute('aria-pressed', x === b)); locTrang();
+$('#nav').onclick = e => {
+  const b = e.target.closest('button[data-k]');
+  if (b) chonLoc(b.dataset.k);
 };
+$('#pick').onchange = e => chonLoc(e.target.value);
+
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-chep]'); if (!b) return;
   let ok = true; try { await navigator.clipboard.writeText(b.dataset.chep); } catch (x) { ok = false; }
@@ -282,10 +481,11 @@ document.addEventListener('click', async e => {
   t.textContent = ok ? 'Đã sao chép link' : 'Chưa sao chép được, hãy mở quiz rồi chép từ thanh địa chỉ';
   t.classList.add('on'); clearTimeout(t.h); t.h = setTimeout(() => t.classList.remove('on'), 1800);
 });
+
 // ===== POPUP: quiz mở ngay trong trang; Ctrl/Shift + bấm hoặc bấm chuột giữa vẫn mở tab mới =====
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-quiz]');
-  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   $('#m-ten').textContent = a.dataset.quiz;
   $('#m-tab').href = a.href;
@@ -299,6 +499,7 @@ document.addEventListener('click', e => {
 });
 $('#m-tab').onclick = () => $('#modal').close();
 $('#m-dong').onclick = () => $('#modal').close();
+$('#modal').addEventListener('click', e => { if (e.target === $('#modal')) $('#modal').close(); });
 $('#modal').addEventListener('close', () => { $('#m-than').innerHTML = ''; document.body.classList.remove('lock'); });
 ve();
 </script>
